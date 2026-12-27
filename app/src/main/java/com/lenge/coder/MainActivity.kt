@@ -152,7 +152,7 @@ private fun courseData(): List<Course> = listOf(
                 "val nom = \"Justin\"\nvar age = 20"),
             Lesson("Créer une fonction",
                 "Une fonction commence par le mot-clé fun.",
-                "fun saluer(nom: String) {\n  println(\"Bonjour $nom\")\n}")
+                "fun saluer(nom: String) {\n  println(\"Bonjour \$nom\")\n}")
         )
     )
 )
@@ -184,7 +184,7 @@ fun LengeCoderApp() {
     var lessonIndex by remember { mutableIntStateOf(0) }
     val courses = remember { courseData() }
 
-    LengeCoderTheme.Content {
+    LengeCoderTheme().Content {
         Surface(Modifier.fillMaxSize(), color = Background) {
             if (selected != null) {
                 LessonScreen(
