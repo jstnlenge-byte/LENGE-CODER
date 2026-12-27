@@ -183,21 +183,15 @@ fun LengeCoderApp() {
     var selected by remember { mutableStateOf<Course?>(null) }
     var lessonIndex by remember { mutableIntStateOf(0) }
     val courses = remember { courseData() }
+    val curriculum = remember { createCurriculum() }
 
     LengeCoderTheme().Content {
         Surface(Modifier.fillMaxSize(), color = Background) {
             if (selected != null) {
-                LessonScreen(
-                    course = selected!!,
-                    lessonIndex = lessonIndex,
+                LevelSelectionScreen(
+                    curriculum = curriculum.first { it.name == selected!!.name },
                     english = english,
-                    onBack = { selected = null },
-                    onNext = {
-                        if (lessonIndex < selected!!.lessons.lastIndex) lessonIndex++
-                    },
-                    onPrevious = {
-                        if (lessonIndex > 0) lessonIndex--
-                    }
+                    onBack = { selected = null }
                 )
             } else {
                 Scaffold(
