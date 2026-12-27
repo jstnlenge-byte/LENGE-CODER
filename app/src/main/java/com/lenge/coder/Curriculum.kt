@@ -11,7 +11,10 @@ data class QuizQuestion(
     val question: String,
     val answers: List<String>,
     val correctAnswerIndex: Int,
-    val explanation: String
+    val explanation: String,
+    val questionEn: String = question,
+    val answersEn: List<String> = answers,
+    val explanationEn: String = explanation
 )
 
 data class LearningLesson(
@@ -23,7 +26,13 @@ data class LearningLesson(
     val codeWalkthrough: String,
     val exercise: String,
     val correction: String,
-    val quiz: List<QuizQuestion>
+    val quiz: List<QuizQuestion>,
+    val titleEn: String = title,
+    val objectiveEn: String = objective,
+    val explanationEn: String = explanation,
+    val codeWalkthroughEn: String = codeWalkthrough,
+    val exerciseEn: String = exercise,
+    val correctionEn: String = correction
 )
 
 data class LearningLevel(
@@ -97,7 +106,13 @@ fun createCurriculum(): List<LanguageCurriculum> {
             id = language.first,
             name = language.second,
             description = language.third,
-            levels = standardLevels()
+            levels = standardLevels().map { level ->
+                if (language.first == "python" && level.id == LevelId.BEGINNER) {
+                    level.copy(lessons = pythonBeginnerLessons())
+                } else {
+                    level
+                }
+            }
         )
     }
 }
