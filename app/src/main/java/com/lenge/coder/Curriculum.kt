@@ -85,7 +85,7 @@ private fun standardLevels(): List<LearningLevel> = listOf(
         id = LevelId.EXPERT,
         name = "Expert",
         description = "Approfondir les concepts et réaliser des projets avancés.",
-        plannedLessons = 60
+        plannedLessons = 100
     )
 )
 
@@ -107,11 +107,89 @@ fun createCurriculum(): List<LanguageCurriculum> {
             name = language.second,
             description = language.third,
             levels = standardLevels().map { level ->
-                if (language.first == "python" && level.id == LevelId.BEGINNER) {
-                    level.copy(lessons = pythonBeginnerLessons())
-                } else {
-                    level
+                if (language.first == "html" && level.id == LevelId.BEGINNER) {
+                    level.copy(
+                        plannedLessons = 100,
+                        lessons = htmlBeginnerLessonsPart1() +
+                            htmlBeginnerLessonsPart2() +
+                            htmlBeginnerLessonsPart3() +
+                            htmlBeginnerLessonsPart4()
+                    )
+                } else if (language.first == "python" && level.id == LevelId.BEGINNER) {
+                    level.copy(lessons = pythonBeginnerLessons() + pythonBeginnerLessonsPart2() + pythonBeginnerLessonsPart3() + pythonBeginnerLessonsPart4() + pythonBeginnerLessonsPart5() + pythonBeginnerLessonsPart6())
                 }
+                } else if (language.first == "html" && level.id == LevelId.INTERMEDIATE) {
+                    level.copy(
+                        plannedLessons = 65,
+                        lessons = htmlIntermediateLessonsPart1() +
+                            htmlIntermediateLessonsPart2() +
+                            htmlIntermediateLessonsPart3()
+                    )
+                } else if (language.first == "python" && level.id == LevelId.INTERMEDIATE) {
+                        level.copy(
+                            lessons = pythonIntermediateLessonsPart1() +
+                                pythonIntermediateLessonsPart2()
+                        )
+                    } else if (language.first == "html" && level.id == LevelId.ADVANCED) {
+                    level.copy(
+                        plannedLessons = 65,
+                        lessons = htmlAdvancedLessons()
+                    )
+                } else if (language.first == "python" && level.id == LevelId.ADVANCED) {
+                        level.copy(
+                            lessons = pythonAdvancedLessonsPart1() +
+                                pythonAdvancedLessonsPart2() +
+                                pythonAdvancedLessonsPart3() +
+                                pythonAdvancedLessonsPart4() +
+                                pythonAdvancedLessonsPart5()
+                        )
+
+} else if (language.first == "css" && level.id == LevelId.ADVANCED) {
+    level.copy(
+        plannedLessons = 150,
+        lessons = cssAdvancedLessonsPart1() + cssAdvancedLessonsPart2()
+    )
+} else if (language.first == "javascript" && level.id == LevelId.ADVANCED) {
+    level.copy(
+        plannedLessons = 150,
+        lessons = javascriptAdvancedLessons()
+    )
+} else if (language.first == "sql" && level.id == LevelId.ADVANCED) {
+    level.copy(
+        plannedLessons = 150,
+        lessons = sqlAdvancedLessons()
+    )
+} else if (language.first == "cpp" && level.id == LevelId.ADVANCED) {
+    level.copy(
+        plannedLessons = 150,
+        lessons = cppAdvancedLessons()
+    )
+} else if (language.first == "java" && level.id == LevelId.ADVANCED) {
+    level.copy(
+        plannedLessons = 150,
+        lessons = javaAdvancedLessons()
+    )
+} else if (language.first == "kotlin" && level.id == LevelId.ADVANCED) {
+    level.copy(
+        plannedLessons = 150,
+        lessons = kotlinAdvancedLessons()
+    )
+} else if (language.first == "html" && level.id == LevelId.EXPERT) {
+                    level.copy(
+                        plannedLessons = 100,
+                        lessons = htmlExpertLessons()
+                    )
+                } else if (language.first == "python" && level.id == LevelId.EXPERT) {
+    level.copy(
+        lessons = pythonExpertLessonsPart1() +
+            pythonExpertLessonsPart2() +
+            pythonExpertLessonsPart3() +
+            pythonExpertLessonsPart4() +
+            pythonExpertLessonsPart5()
+    )
+} else {
+    level
+}
             }
         )
     }
