@@ -170,7 +170,7 @@ private val kotlinAdvancedExamples = mapOf(
     "CONCURRENCY" to "import kotlinx.coroutines.sync.Mutex\nimport kotlinx.coroutines.sync.withLock\n\nval mutex = Mutex()\n\nsuspend fun safeWork() {\n    mutex.withLock { println(\"Section protégée\") }\n}",
     "FLOW" to "import kotlinx.coroutines.flow.*\n\nfun numbers(): Flow<Int> = flow {\n    emit(1)\n    emit(2)\n    emit(3)\n}",
     "ANDROID" to "class ExampleViewModel : ViewModel() {\n    private val _message = MutableLiveData(\"Prêt\")\n    val message: LiveData<String> = _message\n}",
-    "COMPOSE" to "@Composable\nfun Greeting(name: String) {\n    var count by remember { mutableIntStateOf(0) }\n    Column {\n        Text(\"Bonjour $name\")\n        Button(onClick = { count++ }) { Text(\"Clics : $count\") }\n    }\n}",
+    "COMPOSE" to "@Composable\nfun Greeting(name: String) {\n    var count by remember { mutableIntStateOf(0) }\n    Column {\n        Text(\"Bonjour \$name\")\n        Button(onClick = { count++ }) { Text(\"Clics : \$count\") }\n    }\n}",
     "ARCH" to "interface UserRepository {\n    suspend fun findUser(id: Int): User?\n}\n\nclass GetUser(private val repository: UserRepository) {\n    suspend operator fun invoke(id: Int) = repository.findUser(id)\n}",
     "DATA" to "@Serializable\ndata class User(val id: Int, val name: String)\n\nval user = User(1, \"Justin\")\nval json = Json.encodeToString(user)",
     "TESTS" to "@Test\nfun addition_isCorrect() {\n    val result = 2 + 3\n    assertEquals(5, result)\n}",

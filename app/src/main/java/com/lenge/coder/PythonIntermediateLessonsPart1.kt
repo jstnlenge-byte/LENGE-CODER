@@ -1,6 +1,6 @@
 package com.lenge.coder
 
-private fun intermediateLesson(
+fun intermediateLesson(
     id: String,
     title: String,
     titleEn: String,

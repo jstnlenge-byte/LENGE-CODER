@@ -1775,9 +1775,8 @@ listOf("width et height","transform et opacity","margin et padding","top et left
 "Which properties are often suitable for performant animations?",
 listOf("width and height","transform and opacity","margin and padding","top and left"),
 1,"transform and opacity are often good choices, but measure performance."
-),
-
-
+)
+)
 private fun cssAdvancedCompact(
     id: String,
     title: String,
@@ -1811,7 +1810,6 @@ private fun cssAdvancedCompact(
         "La bonne réponse est : $answer. Elle correspond au principe présenté dans cette leçon.",
         questionEn,
         listOf(answerEn, wrongEn[0], wrongEn[1], wrongEn[2]),
-        0,
         "Correct answer: $answerEn. It matches the principle explained in this lesson."
     )
 }
