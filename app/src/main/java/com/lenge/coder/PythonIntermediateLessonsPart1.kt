@@ -50,6 +50,49 @@ fun intermediateLesson(
     )
 )
 
+
+// Surcharge compatible avec les leçons intermédiaires courtes.
+fun intermediateLesson(
+    id: String,
+    title: String,
+    objective: String,
+    explanation: String,
+    code: String,
+    walkthrough: String,
+    exercise: String,
+    correction: String,
+    question: String,
+    answers: List<String>,
+    correct: Int,
+    quizExplanation: String
+) = LearningLesson(
+    id = id,
+    title = title,
+    titleEn = title,
+    objective = objective,
+    objectiveEn = objective,
+    explanation = explanation,
+    explanationEn = explanation,
+    exampleCode = code.trimIndent(),
+    codeWalkthrough = walkthrough,
+    codeWalkthroughEn = walkthrough,
+    exercise = exercise,
+    exerciseEn = exercise,
+    correction = correction.trimIndent(),
+    correctionEn = correction.trimIndent(),
+    quiz = listOf(
+        QuizQuestion(
+            question = question,
+            answers = answers,
+            correctAnswerIndex = correct,
+            explanation = quizExplanation,
+            questionEn = question,
+            answersEn = answers,
+            explanationEn = quizExplanation
+        )
+    )
+)
+
 fun pythonIntermediateLessonsPart1(): List<LearningLesson> = listOf(
 
     intermediateLesson(
